@@ -1,8 +1,10 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -23,9 +25,9 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-    //////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////
     // Helper methods - already implemented for you. Use them!
-    //////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////
 
     /*
      * Converts a single token (a whitespace-free piece of text from the file)
@@ -75,9 +77,9 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
-    //////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////
     // Questions 1 - 5: implement these
-    //////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////
 
     /*
      * takes a file name and returns the vocabulary
@@ -141,12 +143,47 @@ public class BigramModel {
     }
 
     /*
+     * takes a file name without a suffix, and saves the model into
+     * two text files: the vocabulary into fileName.voc, and the counts into
+     * fileName.counts
+     * 
      * @pre: the method initModel was called (the language model is initialized)
      * 
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        String vocText = vocToString();
+        writeToFile(fileName + VOC_FILE_SUFFIX, vocText);
+        String countsText = countsToString();
+        writeToFile(fileName + COUNTS_FILE_SUFFIX, countsText);
+    }
+
+    private String countsToString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < mBigramCounts.length; i++) {
+            for (int j = 0; j < mBigramCounts.length; j++) {
+                if (mBigramCounts[i][j] != 0)
+                    sb.append(i + "," + j + ":" + mBigramCounts[i][j] + System.lineSeparator());
+            }
+
+        }
+        return sb.toString();
+    }
+
+    private String vocToString() {
+        StringBuilder sb = new StringBuilder(mVocabulary.length
+                + " words" + System.lineSeparator());
+        for (int i = 0; i < mVocabulary.length; i++) {
+            sb.append(i + "," + mVocabulary[i] + System.lineSeparator());
+        }
+        return sb.toString();
+    }
+
+    private void writeToFile(String fileName, String text) throws IOException {
+        File file = new File(fileName);
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
+        bufferedWriter.write(text);
+        bufferedWriter.close();
     }
 
     /*
@@ -171,10 +208,10 @@ public class BigramModel {
         return false;
     }
 
-    //////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////
     // Queries on the model - already implemented for you.
     // They start working once Questions 1 - 2 are done.
-    //////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////
 
     /*
      * @pre: word is in lowercase
