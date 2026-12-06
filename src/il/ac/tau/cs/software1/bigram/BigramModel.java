@@ -25,9 +25,9 @@ public class BigramModel {
         mBigramCounts = buildCountsArray(fileName, mVocabulary);
     }
 
-    /////////////////////////////////////////
+    ///////////////////////////////////////
     // Helper methods - already implemented for you. Use them!
-    /////////////////////////////////////////
+    ///////////////////////////////////////
 
     /*
      * Converts a single token (a whitespace-free piece of text from the file)
@@ -77,9 +77,9 @@ public class BigramModel {
         return ELEMENT_NOT_FOUND;
     }
 
-    /////////////////////////////////////////
+    ///////////////////////////////////////
     // Questions 1 - 5: implement these
-    /////////////////////////////////////////
+    ///////////////////////////////////////
 
     /*
      * takes a file name and returns the vocabulary
@@ -234,14 +234,24 @@ public class BigramModel {
      * $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+        String[] words = sentence.split(" ");
+        int thisIndex = ELEMENT_NOT_FOUND;
+        for (String word : words) {
+            int nextIndex = findIndex(mVocabulary, word);
+            if (nextIndex == ELEMENT_NOT_FOUND)
+                return false;
+            if (thisIndex != ELEMENT_NOT_FOUND && mBigramCounts[thisIndex][nextIndex] == 0) {
+                return false;
+            }
+            thisIndex = nextIndex;
+        }
+        return true;
     }
 
-    /////////////////////////////////////////
+    ///////////////////////////////////////
     // Queries on the model - already implemented for you.
     // They start working once Questions 1 - 2 are done.
-    /////////////////////////////////////////
+    ///////////////////////////////////////
 
     /*
      * @pre: word is in lowercase
