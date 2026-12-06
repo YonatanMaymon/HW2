@@ -97,7 +97,7 @@ public class BigramModel {
         int head = 0;
         String line;
         while ((line = bufferedReader.readLine()) != null) {
-            String[] words = line.split(" ");
+            String[] words = line.trim().split("\\s+");
             for (String word : words) {
                 String token = normalizeWord(word);
                 boolean isValidToken = token != null && head < MAX_VOCABULARY_SIZE;
@@ -124,7 +124,7 @@ public class BigramModel {
         int n = vocabulary.length;
         int[][] countsArray = new int[n][n];
         while ((line = bufferedReader.readLine()) != null) {
-            String[] words = line.split(" ");
+            String[] words = line.trim().split("\\s+");
 
             int currentTokenIndex = ELEMENT_NOT_FOUND;
             for (String word : words) {
