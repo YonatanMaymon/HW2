@@ -3,6 +3,8 @@ package il.ac.tau.cs.software1.pacman;
 import il.ac.tau.cs.software1.components.*;
 
 public class PacmanBonusDot extends PacmanBonus {
+	private static final float WEIGHT = 1f;
+	private static final float PRICE = 12f;
 
 	public PacmanBonusDot(PacmanGridComponent initialPosition) {
 		super(initialPosition);
@@ -14,13 +16,11 @@ public class PacmanBonusDot extends PacmanBonus {
 
 	@Override
 	public float getWeight() {
-		// TODO: implement
-		return 0.f;
+		return WEIGHT;
 	}
 
 	@Override
 	public float getPrice() {
-		// TODO: implement
-		return 0.f;
+		return PRICE;
 	}
 }
